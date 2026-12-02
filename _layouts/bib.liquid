@@ -152,9 +152,9 @@
     {% assign proceedings = 'inproceedings,incollection' | split: ',' %}
     {% assign thesis = 'thesis,mastersthesis,phdthesis' | split: ',' %}
     {% if entry.type == 'article' %}
-      {% capture entrytype %}<em>{{ entry.journal }}</em>{% endcapture %}
+      {% capture entrytype %}{% if entry.journal == "Under Review" %}<em>{{ entry.journal }}</em>{% else %}{{ entry.journal }}{% endif %}{% endcapture %}
     {% elsif proceedings contains entry.type %}
-      {% capture entrytype %}<em>{{ entry.booktitle }}</em>{% endcapture %}
+      {% capture entrytype %}{{ entry.booktitle }}{% endcapture %}
     {% elsif thesis contains entry.type %}
       {% capture entrytype %}<em>{{ entry.school }}</em>{% endcapture %}
     {% else %}
@@ -188,6 +188,10 @@
     <div class="periodical">
       {{ entry.note | strip }}
     </div>
+
+    {% if entry.collaborator %}
+      <div class="periodical collaboration">Collaboration with <strong>{{ entry.collaborator | escape }}</strong></div>
+    {% endif %}
 
     <!-- Links/Buttons -->
     <div class="links">

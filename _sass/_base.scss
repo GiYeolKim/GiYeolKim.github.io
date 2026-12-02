@@ -919,6 +919,23 @@ footer.sticky-bottom {
         }
       }
 
+      .collaboration {
+        color: #606872;
+
+        strong {
+          color: #315da6;
+          font-weight: 600;
+        }
+
+        html[data-theme="dark"] & {
+          color: #afb7c2;
+
+          strong {
+            color: #91b8ff;
+          }
+        }
+      }
+
       .periodical {
         margin-bottom: 0.25rem;
       }
