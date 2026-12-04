@@ -10,7 +10,7 @@ nav_order: 2
 <!-- _pages/publications.md -->
 
 <div class="publications">
-  <p class="small">* Equal contribution (co-first authors).</p>
+  <p class="small">* Equal contribution</p>
 
 {% bibliography --query @*[selected=true]* %}
 
